@@ -1,0 +1,233 @@
+---
+interface Project {
+  id: number;
+  slug: string;
+  title: string;
+  category: string;
+  subtitle: string;
+  image?: string;
+  imageAlt: string;
+}
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<article
+  class="fieldwork-slide"
+  data-slide={index}
+  data-state={index === 0 ? "active" : "waiting-after"}
+  aria-hidden={index === 0 ? "false" : "true"}
+  inert={index !== 0}
+  aria-labelledby={`fieldwork-title-${project.id}`}
+>
+  <div class="slide-image-wrap">
+    {
+      project.image ? (
+        <img
+          class="slide-image"
+          src={project.image}
+          alt={project.imageAlt}
+          fetchpriority={index === 0 ? "high" : "auto"}
+        />
+      ) : (
+        <div class="slide-upcoming" aria-hidden="true"><span>UPCOMING</span></div>
+      )
+    }
+  </div>
+
+  <div class="slide-copy">
+    <div class="slide-title-column">
+      <p class="slide-category">{project.category}</p>
+      <h1 class="slide-title" id={`fieldwork-title-${project.id}`}>{project.title}</h1>
+    </div>
+
+    <div class="slide-summary">
+      <p class="slide-subtitle">{project.subtitle}</p>
+      <a class="campaign-button" href={`/projects/${project.slug}`}>
+        Open campaign <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+  /* Each slide follows the sample's full-width image and two-column copy layout. */
+  .fieldwork-slide {
+    grid-area: 1 / 1;
+    width: 100%;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-7%);
+    transition: opacity 950ms ease, transform 1100ms cubic-bezier(.22,.7,.2,1), visibility 0s linear 1100ms;
+    background: #fff;
+    will-change: opacity, transform;
+  }
+
+  /* Reposition hidden slides instantly before animating the next selection. */
+  .fieldwork-slide[data-state="waiting-before"] { transform: translateX(-7%); transition: none; }
+  .fieldwork-slide[data-state="waiting-after"] { transform: translateX(7%); transition: none; }
+
+  .fieldwork-slide[data-state="active"] {
+    z-index: 1;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+    transition: opacity 950ms ease, transform 1100ms cubic-bezier(.22,.7,.2,1), visibility 0s linear 0s;
+    transition-delay: 0s;
+  }
+
+  .fieldwork-slide[data-state="exiting-before"],
+  .fieldwork-slide[data-state="exiting-after"] {
+    z-index: 0;
+    visibility: visible;
+    opacity: 0;
+    transition-delay: 0s;
+  }
+
+  .fieldwork-slide[data-state="exiting-before"] { transform: translateX(-7%); }
+  .fieldwork-slide[data-state="exiting-after"] { transform: translateX(7%); }
+
+  .slide-image-wrap {
+    width: 100%;
+    height: clamp(380px, 80vh, 800px);
+    overflow: hidden;
+    background: #eee9e5;
+    aspect-ratio: 3/4;
+  }
+
+  .slide-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Upcoming campaigns keep a text-only banner instead of a photo thumbnail. */
+  .slide-upcoming {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: #7d111c;
+    background: linear-gradient(135deg, #f6f0ee, #fffaf8 55%, #eee3e0);
+  }
+
+  .slide-upcoming span {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+  }
+
+  .slide-copy {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
+    width: min(1440px, 100%);
+    margin: 0 auto;
+    /* Keep the copy block compact so the CTA remains visible on laptop screens. */
+    padding: clamp(1.4rem, 2.5vw, 2rem) clamp(1.5rem, 2.5vw, 2.5rem) clamp(1.6rem, 2.8vw, 2.25rem);
+    color: #171313;
+  }
+
+  .slide-category {
+    margin: 0 0 .7rem;
+    color: #292323;
+    font-family: "DM Sans", sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+  }
+
+  .slide-title {
+    margin: 0;
+    color: #7d111c;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: .025em;
+    line-height: 1.12;
+  }
+
+  .slide-summary {
+    max-width: 850px;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  .slide-subtitle {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+    font-weight: 500;
+    letter-spacing: .045em;
+    line-height: 1.36;
+  }
+
+  .campaign-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 42px;
+    margin-top: 1.1rem;
+    padding: .65rem 1.2rem;
+    border: 2px solid #7d111c;
+    border-radius: 999px;
+    color: #fff;
+    background: #7d111c;
+    font-size: .86rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  }
+
+  .campaign-button:hover {
+    color: #7d111c;
+    background: #fff;
+    transform: translateY(-1px);
+  }
+
+  .campaign-button:focus-visible {
+    outline: 3px solid #d9a426;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 720px) {
+    .slide-image-wrap { height: clamp(330px, 60svh, 560px); }
+    .slide-copy { grid-template-columns: 1fr; gap: 1rem; padding: 1.4rem 1.25rem 1.7rem; }
+    .slide-category { margin-bottom: .55rem; }
+    .slide-title { max-width: 12ch; font-size: clamp(2rem, 10vw, 3rem); }
+    .slide-subtitle { font-size: clamp(1rem, 4vw, 1.12rem); }
+    .campaign-button { margin-top: .95rem; }
+  }
+
+  @media (min-width: 721px) and (max-width: 960px) {
+    .slide-copy { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 1.5rem; }
+    .slide-title { font-size: clamp(1.8rem, 3.6vw, 2.4rem); }
+  }
+
+  /* Short laptop viewports need a lower banner to keep the first copy block in view. */
+  @media (min-width: 721px) and (max-height: 850px) {
+    /* Adjust this one value to resize the banner on laptop-height screens. */
+    .slide-image-wrap { height: 68vh; }
+    .slide-copy { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fieldwork-slide[data-state="active"],
+    .fieldwork-slide[data-state^="exiting-"] { transition-duration: .01ms; transition-delay: 0s; }
+    .campaign-button { transition: none; }
+  }
+</style>
