@@ -1,0 +1,87 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import FieldworkProjectDetail from "../../components/fieldwork/FieldworkProjectDetail.astro";
+import { fieldworkProjects } from "../../data/fieldworkData.js";
+
+export const prerender = true;
+
+// Generate one static campaign page per project in the fieldwork data module.
+export function getStaticPaths() {
+  return fieldworkProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<MainLayout title={`${project.title} | Her Haq`} description={project.subtitle}>
+  {
+    project.slug === "sehat-ka-haq" ? (
+      <main class="upcoming-page" aria-labelledby="upcoming-title">
+        <div class="upcoming-content">
+          <p class="upcoming-project">SEHAT KA HAQ · COMMUNITY HEALTH</p>
+          <h1 id="upcoming-title">UPCOMING</h1>
+          <a class="upcoming-return" href="/fieldwork">← All fieldwork</a>
+        </div>
+      </main>
+    ) : (
+      <FieldworkProjectDetail project={project} />
+    )
+  }
+</MainLayout>
+
+<style>
+  /* Sehat Ka Haq stays a minimal announcement until its campaign details are ready. */
+  .upcoming-page {
+    display: grid;
+    min-height: min(76vh, 850px);
+    place-items: center;
+    padding: 3rem 1.5rem;
+    color: #2b2220;
+    background: #fffaf8;
+    text-align: center;
+  }
+
+  .upcoming-project {
+    margin: 0 0 1rem;
+    color: #8f1d22;
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    font-weight: 700;
+    letter-spacing: 0.17em;
+  }
+
+  .upcoming-content h1 {
+    margin: 0;
+    color: #8f1d22;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(4rem, 14vw, 11rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  .upcoming-return {
+    display: inline-flex;
+    margin-top: 2rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #8f1d22;
+    color: #8f1d22;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .upcoming-return:hover {
+    color: #5d1115;
+    border-color: #5d1115;
+  }
+
+  .upcoming-return:focus-visible {
+    outline: 3px solid #d9a426;
+    outline-offset: 4px;
+  }
+</style>
