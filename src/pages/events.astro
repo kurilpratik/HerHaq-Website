@@ -1,242 +1,577 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import { Image } from "astro:assets";
-
-const events = [
-  {
-    date: "1st November, 2025",
-    title: "HAQ Summit 2025: Her Right To Roam",
-    time: "5:30 PM",
-    description:
-      " In our second summit with 250+ attendees, we launched the report Between Stations: Women’s Everyday Negotiations of Mobility in the Delhi Metro, offering fresh insights into women’s daily experiences and safety in urban spaces. The event featured inspiring keynote addresses by Anjana Sinha (Retd. IPS) and Rakhee Gupta (IAS), alongside thought-provoking panels with leading public policy experts, academics, activists, and journalists",
-    info: "/event/info.png",
-    image:
-      "https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763807087/HAQ_Summit_2025-min_ixhxmn.png",
-    link: "#",
-  },
-  {
-    date: "1st August, 2025",
-    // date: "2025-07-01",
-    title: "Masculinity, Interrupted: Building Male Allyship",
-    time: "5:30 PM",
-    description:
-      " In this Charcha, we explored how men, especially politicians, can champion women’s rights in politics and policy. With 175+ attendees, it featured Shri Pushpendra Saroj, the youngest MP in the Lok Sabha, and Shri Anish Gawande, National Spokesperson for NCP (Sharad Pawar)",
-    info: "/event/info.png",
-    image:
-      "https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763807091/Masculinity_Interrupted_Building_Male_Allyship-min_mjbyoi.png",
-    link: "#",
-  },
-  {
-    date: "26th April, 2025",
-    title: "Data aur Adhikar: HAQ Charcha + Film Screening",
-    time: "5:30 PM",
-    // tagline: "Masculinity, Interrupted: Building Male Allyship",
-    description:
-      " In this Charcha, we screened the powerful film TAAK, followed by a panel. With 130+ attendees, the discussion featured Tanushree Pandey, award-winning investigative journalist and documentary filmmaker, and Aaliya Waziri, advocate at the Delhi High Court",
-    info: "/event/info.png",
-    image:
-      "https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763807946/Data_aur_Adhikar_HAQ_Charcha_Film_Screening-min_i5ntpt.png",
-    link: "#",
-  },
-  {
-    date: "9th March, 2025",
-    title: "Kanoon Aur Hum: What Women Really Want",
-    time: "5:30 PM",
-    description:
-      " In this Charcha, we hosted Smriti Sharma, Head of Policy at Apple India. With 100+ attendees, the dialogue brought together corporate leaders and policymakers to address women’s struggles with unequal pay, limited leadership roles, and the need for policies that foster a more equitable workplace.",
-    info: "/event/info.png",
-    image:
-      "https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763807086/Kanoon_Aur_Hum_What_Women_Really_Want-min_htxxyn.png",
-    link: "#",
-  },
-  {
-    date: "30th November, 2024",
-    title: "HAQ Summit 2024: Digital Safety of Women",
-    time: "5:30 PM",
-    description:
-      " In our first summit with 200+ attendees, we launched the report Digital Battlegrounds and hosted panels on policy, allyship, and women’s voices online. Speakers like Aditi Jha, Rituparna Chatterjee, and Anish Gawande shared powerful insights on tackling online abuse and creating safer digital spaces for women.",
-    info: "/event/haqsummit.jpg",
-    image:
-      "https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763807085/HAQ_Summit_2024_Digital_Safety_of_Women-min_k6olxk.png",
-    link: "#",
-  },
-  {
-    date: "18th March, 2023",
-    title: "POSH Workshop",
-    time: "5:30 PM",
-    description:
-      "In partnership with PSA, we organised a session with over 80 youth leaders and influencers. The session was about building safer and more inclusive workplaces, and understanding the Prevention of Sexual Harassment Act. Through interactive discussions and real life experiences, we gave young leaders the tools to advocate for gender inclusive spaces.",
-    info: "/event/info.png",
-    image: "/event/posh.jpg",
-    link: "#",
-  },
-  // Add more events here as needed
-];
+import { eventsData, driveImage } from "../data/eventsData.js";
 
 // Static content: build to HTML and serve from the CDN rather than
 // invoking the SSR function on every request.
 export const prerender = true;
 ---
 
-<MainLayout title="Events" description="Her Haq Events">
-  <section class="hero">
-    <div class="hero-background">
-      <Image
-        src={"/event/Events-min.PNG"}
-        alt="Empowering Women"
-        class="hero-image"
-        width={1920}
-        height={1080}
-      />
-      <div class="hero-overlay"></div>
-    </div>
-    <div class="hero-content">
-      <div class="container">
-        <h1 class="hero-title">Events</h1>
-        <p class="hero-subtitle">
-          Join us in creating lasting change and building a more equitable world
-          for all
-        </p>
-        <!-- <a href="/contact" class="btn-primary">Join Us</a> -->
+<MainLayout
+  title="Advocacy"
+  description="Her Haq Charchas and summits bring together leading voices across law, policy, and business to spotlight women's rights."
+>
+  <!-- Header Section -->
+  <section class="header-section">
+    <div class="container">
+      <div class="header-content">
+        <div class="header-text">
+          <h1 class="header-title">ADVOCACY</h1>
+          <p class="header-description">
+            At Her Haq, we believe that change starts with conversations. We do
+            this by conducting Charchas, a powerful platform that brings
+            together leading voices across law, policy, business, and various
+            other fields to spotlight women’s rights, personal agency, and the
+            structural inequalities that still exist. We also organise a summit
+            once a year to celebrate changemakers and facilitate meaningful
+            conversations.
+          </p>
+        </div>
       </div>
     </div>
   </section>
-  <section class="container">
-    <h2 style="color:#8B2C2B; margin-top:2rem;" class="upcoming">
-      UPCOMING EVENTS
-    </h2>
-    <p>No upcoming events</p>
-    <!-- <EventCalendar events={events} /> -->
 
-    <h2 style="color:#8B2C2B; margin-top:2.5rem;">PAST EVENTS</h2>
-    <div class="past-events">
-      {
-        events.map((event) => (
-          <div class="past-event">
-            <img src={event.image} alt={event.title} class="event-thumb" />
-            <div class="event-content">
-              {/* <div class="event-date">
-                {new Date(event.date)
-                  .toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })
-                  .toUpperCase()}
-              </div> */}
-              <div class="event-tagline">{event.title}</div>
-              <div class="event-date">{event.date}</div>
-              <div class="event-desc">{event.description}</div>
-            </div>
-          </div>
-        ))
-      }
+  <!-- Events Grid -->
+  <section class="events-display-section">
+    <div class="container">
+      <div class="events-grid">
+        {
+          eventsData.map((event, i) => (
+            <button
+              type="button"
+              class="event-card"
+              data-event={i}
+              aria-haspopup="dialog"
+            >
+              <div class="card-image">
+                <img
+                  src={driveImage(event.image, 1000)}
+                  alt={event.title}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="card-body">
+                <span class="card-badge">{event.category}</span>
+                <h4 class="card-title">{event.title}</h4>
+              </div>
+            </button>
+          ))
+        }
+      </div>
     </div>
   </section>
+
+  <!-- Event Popups -->
+  {
+    eventsData.map((event, i) => (
+      <dialog class="event-modal" id={`event-${i}`} aria-labelledby={`event-title-${i}`}>
+        <div class="modal-inner">
+          <button type="button" class="modal-close" aria-label="Close">
+            &times;
+          </button>
+          <h3 class="modal-title" id={`event-title-${i}`}>
+            {event.title}
+          </h3>
+          <div class="modal-date">{event.date}</div>
+          <p class="modal-desc">{event.description}</p>
+
+          {event.pressRelease && (
+            <p class="press-link">
+              <a
+                href={event.pressRelease}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Press Release
+              </a>
+            </p>
+          )}
+
+          {event.gallery && event.gallery.length > 0 && (
+            <div class="modal-gallery">
+              <h4 class="gallery-heading">Gallery</h4>
+              <div class="gallery-grid">
+                {event.gallery.map((url, j) => (
+                  <button
+                    type="button"
+                    class="gallery-item"
+                    data-full={driveImage(url, 2000)}
+                    data-index={j}
+                    aria-label={`View photo ${j + 1} of ${event.gallery.length}`}
+                  >
+                    <img
+                      src={driveImage(url, 600)}
+                      alt={`${event.title} photo ${j + 1}`}
+                      loading="lazy"
+                      referrerpolicy="no-referrer"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </dialog>
+    ))
+  }
+
+  <!-- Gallery photo viewer (shared by all events) -->
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <button type="button" class="lb-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <img class="lb-img" src="" alt="" referrerpolicy="no-referrer" />
+    <button type="button" class="lb-nav lb-next" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <div class="lb-count"></div>
+  </dialog>
 </MainLayout>
+
+<script>
+  const cards = document.querySelectorAll<HTMLButtonElement>(".event-card");
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const dialog = document.getElementById(
+        `event-${card.dataset.event}`
+      ) as HTMLDialogElement | null;
+      if (!dialog) return;
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  document
+    .querySelectorAll<HTMLDialogElement>(".event-modal")
+    .forEach((dialog) => {
+      dialog
+        .querySelector(".modal-close")
+        ?.addEventListener("click", () => dialog.close());
+
+      // Clicking the backdrop (the dialog element itself, outside the inner
+      // panel) closes the popup.
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+      dialog.addEventListener("close", () => {
+        document.body.style.overflow = "";
+      });
+    });
+
+  // Gallery viewer
+  const lightbox = document.querySelector<HTMLDialogElement>(".lightbox")!;
+  const lbImg = lightbox.querySelector<HTMLImageElement>(".lb-img")!;
+  const lbCount = lightbox.querySelector<HTMLDivElement>(".lb-count")!;
+  const lbPrev = lightbox.querySelector<HTMLButtonElement>(".lb-prev")!;
+  const lbNext = lightbox.querySelector<HTMLButtonElement>(".lb-next")!;
+  let photos: { src: string; alt: string }[] = [];
+  let current = 0;
+
+  function showPhoto(i: number) {
+    current = (i + photos.length) % photos.length;
+    lbImg.src = photos[current].src;
+    lbImg.alt = photos[current].alt;
+    lbCount.textContent = `${current + 1} / ${photos.length}`;
+    const single = photos.length < 2;
+    lbPrev.hidden = single;
+    lbNext.hidden = single;
+  }
+
+  document.querySelectorAll<HTMLElement>(".gallery-grid").forEach((grid) => {
+    const items = Array.from(
+      grid.querySelectorAll<HTMLButtonElement>(".gallery-item")
+    );
+    items.forEach((item, i) => {
+      item.addEventListener("click", () => {
+        photos = items.map((el) => ({
+          src: el.dataset.full || "",
+          alt: el.querySelector("img")?.alt || "",
+        }));
+        showPhoto(i);
+        lightbox.showModal();
+      });
+    });
+  });
+
+  lbPrev.addEventListener("click", () => showPhoto(current - 1));
+  lbNext.addEventListener("click", () => showPhoto(current + 1));
+  lightbox
+    .querySelector(".lb-close")
+    ?.addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener("keydown", (e) => {
+    if (photos.length < 2) return;
+    if (e.key === "ArrowLeft") showPhoto(current - 1);
+    if (e.key === "ArrowRight") showPhoto(current + 1);
+  });
+  lightbox.addEventListener("close", () => {
+    lbImg.src = "";
+  });
+</script>
 
 <style lang="scss">
   @import "../styles/styles.scss";
 
-  .hero {
-    height: 60vh;
+  .header-section {
+    background: $primary;
+    padding: 7rem 0;
+    color: #fff;
   }
-  .upcoming {
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    @include mobile {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  .header-text {
+    flex: 1;
+  }
+
+  .header-title {
+    font-size: 2.5rem;
+    font-weight: 700;
     margin-bottom: 1rem;
   }
-  .past-events {
-    //max-width: 800px;
-    margin: 2rem auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
+
+  .header-description {
+    font-size: 1.2rem;
+    line-height: 1.7;
   }
 
-  .past-event {
-    display: flex;
+  // Grid section
+  .events-display-section {
+    padding: 3rem 0;
+    background: #fff;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
-    align-items: flex-start;
-    padding: 2rem 0;
-    border-bottom: 1px solid #333;
-    height: 100%;
-    &:last-child {
-      border-bottom: none;
+    margin-bottom: 3rem;
+
+    @media (max-width: 900px) {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .event-thumb {
-      width: 300px;
-      height: 220px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    // .left {
-    //   display: flex;
-    //   align-items: end;
-    //   flex: 0.8;
-    //   gap: 1rem;
-    //   height: 100%;
-    //   @include mobile {
-    //     flex-direction: column;
-    //     align-items: start;
-    //   }
-    // }
-
-    .event-title {
-      font-weight: 700;
-      font-size: 1.5rem;
-      color: #222;
-      line-height: 1.3;
-      @include mobile {
-        color: $primary;
-      }
-    }
-
-    .event-content {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      text-align: right;
-      align-items: end;
-      @include mobile {
-        align-items: start;
-        text-align: left;
-      }
-    }
-
-    .event-date {
-      font-weight: 600;
-      color: #8b2c2b;
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-    }
-
-    .event-tagline {
-      font-weight: 700;
-      font-size: 1.4rem;
-      color: #222;
-      line-height: 1.3;
-    }
-
-    .event-desc {
-      font-size: 1rem;
-      color: #555;
-      line-height: 1.5;
-      width: 90%;
+    @include mobile {
+      grid-template-columns: 1fr;
     }
   }
 
-  @include mobile {
-    .past-event {
-      flex-direction: column;
-      gap: 1rem;
-      padding: 1.5rem 0;
+  // Card (mirrors research page)
+  .event-card {
+    background: #fdf0f0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    font: inherit;
 
-      .event-thumb {
-        width: 100%;
-        height: 200px;
+    &:hover,
+    &:focus-visible {
+      background: $primary;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+      .card-title {
+        color: #fff;
+      }
+
+      .card-badge {
+        background: rgba(255, 255, 255, 0.25);
+        color: #fff;
       }
     }
+  }
+
+  .card-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  .card-badge {
+    display: inline-block;
+    background: $primary;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #222;
+    margin: 0;
+    line-height: 1.4;
+    transition: color 0.25s ease;
+  }
+
+  // Popup
+  .event-modal {
+    // The global reset zeroes margins, which breaks the browser's default
+    // dialog centering, so centre it explicitly.
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(720px, 92vw);
+    max-height: 90vh;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+
+    &::backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .modal-inner {
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.5rem 2rem 2rem;
+
+    @include mobile {
+      padding: 2.5rem 1.25rem 1.5rem;
+    }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    border-radius: 50%;
+    background: #f1f1f1;
+    color: #333;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover {
+      background: $primary;
+      color: #fff;
+    }
+  }
+
+  .modal-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #222;
+    line-height: 1.3;
+    margin: 0 0 0.4rem;
+    padding-right: 2rem;
+  }
+
+  .modal-date {
+    font-weight: 600;
+    color: $primary;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+  }
+
+  .modal-desc {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 0 0 1.25rem;
+  }
+
+  .press-link {
+    margin: 0 0 1.25rem;
+
+    a {
+      color: $primary;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .gallery-heading {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $primary;
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .gallery-item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    cursor: zoom-in;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #f3e6e6;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  // Gallery photo viewer
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    &[open] {
+      display: flex;
+    }
+
+    &::backdrop {
+      background: rgba(0, 0, 0, 0.88);
+    }
+  }
+
+  .lb-img {
+    max-width: 88vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .lb-close,
+  .lb-nav {
+    position: absolute;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: $primary;
+    }
+  }
+
+  .lb-close {
+    top: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .lb-nav {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3rem;
+    height: 3rem;
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include mobile {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+  }
+
+  .lb-prev {
+    left: 1rem;
+    @include mobile {
+      left: 0.4rem;
+    }
+  }
+
+  .lb-next {
+    right: 1rem;
+    @include mobile {
+      right: 0.4rem;
+    }
+  }
+
+  .lb-count {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 0.9rem;
   }
 </style>
