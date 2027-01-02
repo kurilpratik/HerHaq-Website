@@ -5,8 +5,13 @@ import { responsiveImage } from "../lib/images.js";
 // Ignore trailing slashes so /about and /about/ both match.
 const normalizePath = (path) => path.replace(/\/+$/, "") || "/";
 const currentPath = normalizePath(Astro.url.pathname);
-const ariaCurrent = (path) =>
-  currentPath === normalizePath(path) ? "page" : undefined;
+const ariaCurrent = (path) => {
+  if (currentPath === normalizePath(path)) return "page";
+  // Project pages belong to Fieldwork but live under /projects/.
+  if (path === "/fieldwork/" && currentPath.startsWith("/projects/"))
+    return "true";
+  return undefined;
+};
 ---
 
 <header class="navbar-header" id="navbar">
@@ -44,14 +49,15 @@ const ariaCurrent = (path) =>
         </a>
       ))
     }
-    <a
-      href="/donate/"
-      class="navbar-donate"
-      aria-current={ariaCurrent("/donate/")}
-    >
-      Donate
-    </a>
   </nav>
+
+  <a
+    href="/donate/"
+    class="navbar-donate"
+    aria-current={ariaCurrent("/donate/")}
+  >
+    Donate
+  </a>
 </header>
 
 <script>
@@ -62,7 +68,6 @@ const ariaCurrent = (path) =>
     const setOpen = (open: boolean) => {
       header.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
-      document.body.classList.toggle("navbar-locked", open);
     };
     const isOpen = () => header.classList.contains("is-open");
 
@@ -73,6 +78,10 @@ const ariaCurrent = (path) =>
         setOpen(false);
         toggle.focus();
       }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!header.contains(event.target as Node)) setOpen(false);
     });
 
     // Rotating a tablet can switch to the desktop bar while the menu is open.
@@ -98,7 +107,7 @@ const ariaCurrent = (path) =>
     z-index: 999;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: clamp(1.25rem, 2.4vw, 2rem);
     padding: 0 5%;
     background: #fff;
     box-shadow: 0 1px 0 rgba($primary, 0.12);
@@ -113,6 +122,7 @@ const ariaCurrent = (path) =>
 
   .navbar-logo {
     flex-shrink: 0;
+    margin-right: auto;
 
     img {
       display: block;
@@ -171,11 +181,16 @@ const ariaCurrent = (path) =>
   }
 
   @media (max-width: 900px) {
+    .navbar-header {
+      gap: 0.75rem;
+    }
+
     .navbar-logo img {
       height: 34px;
     }
 
     .navbar-toggle {
+      order: 1; // Sits to the right of Donate
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -202,14 +217,16 @@ const ariaCurrent = (path) =>
       position: fixed;
       top: calc(var(--banner-height, 0px) + var(--navbar-height));
       right: 0;
-      bottom: 0;
       left: 0;
+      // Scrolls inside itself on short screens, such as a phone on its side
+      max-height: calc(100dvh - var(--banner-height, 0px) - var(--navbar-height));
       flex-direction: column;
       align-items: stretch;
       gap: 0;
-      padding: 0.5rem 5% 2rem;
+      padding: 0 5% 0.5rem;
       overflow-y: auto;
       background: #fff;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
       opacity: 0;
       visibility: hidden;
       transition:
@@ -218,16 +235,22 @@ const ariaCurrent = (path) =>
     }
 
     .navbar-link {
-      padding: 1.15rem 0;
+      padding: 0.8rem 0;
       border-bottom: 1px solid rgba($primary, 0.18);
-      font-size: 1.25rem;
+      font-size: 1rem;
+
+      &:last-child {
+        border-bottom: 0;
+      }
     }
 
     .navbar-donate {
-      margin-top: 2rem;
-      padding: 0.9rem 1.4rem;
-      font-size: 1.1rem;
-      text-align: center;
+      padding: 0.4rem 0.75rem;
+      border-radius: 3px;
+      background: $primary;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
     .navbar-header.is-open {
@@ -247,10 +270,6 @@ const ariaCurrent = (path) =>
           transform: translateY(-8px) rotate(-45deg);
         }
       }
-    }
-
-    body.navbar-locked {
-      overflow-y: hidden;
     }
   }
 
