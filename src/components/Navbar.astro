@@ -2,22 +2,19 @@
 import { navbarData } from "../data/navbarData";
 import { responsiveImage } from "../lib/images.js";
 
-// Get current path for active link detection
-const currentPath = Astro.url.pathname;
-
-// Normalize paths by removing trailing slashes for comparison
-const normalizePath = (path) => {
-  return path.endsWith("/") && path !== "/" ? path.slice(0, -1) : path;
+// Ignore trailing slashes so /about and /about/ both match.
+const normalizePath = (path) => path.replace(/\/+$/, "") || "/";
+const currentPath = normalizePath(Astro.url.pathname);
+const ariaCurrent = (path) => {
+  if (currentPath === normalizePath(path)) return "page";
+  // Project pages belong to Fieldwork but live under /projects/.
+  if (path === "/fieldwork/" && currentPath.startsWith("/projects/"))
+    return "true";
+  return undefined;
 };
-
-const normalizedCurrentPath = normalizePath(currentPath);
-
-const navLinks = navbarData.filter(
-  (item) => item.name !== "Contact Us" && item.name !== "Donate",
-);
 ---
 
-<header class="navbar-header" aria-label="Primary">
+<header class="navbar-header" id="navbar">
   <a href="/" class="navbar-logo">
     <img
       {...responsiveImage("/logos/Her_Haq.png", "100px")}
@@ -27,384 +24,258 @@ const navLinks = navbarData.filter(
     />
   </a>
 
-  <nav class="navbar-glass" role="navigation">
+  <button
+    type="button"
+    class="navbar-toggle"
+    id="navbar-toggle"
+    aria-expanded="false"
+    aria-controls="navbar-menu"
+    aria-label="Menu"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="navbar-menu" id="navbar-menu" aria-label="Primary">
     {
-      navLinks.map((item) => {
-        const isActive =
-          normalizedCurrentPath === normalizePath(item.path) ||
-          (normalizedCurrentPath === "/" && item.path === "/");
-        // (currentPath !== "/" && currentPath.startsWith(item.path));
-        // Useful for extended paths such as about/Aanya
-        return (
-          <a
-            href={item.path}
-            class={`nav-link desktop-link ${isActive ? "active" : ""}`}
-          >
-            {item.name}
-          </a>
-        );
-      })
+      navbarData.map((item) => (
+        <a
+          href={item.path}
+          class="navbar-link"
+          aria-current={ariaCurrent(item.path)}
+        >
+          {item.name}
+        </a>
+      ))
     }
   </nav>
 
-  <div class="navbar-actions">
-    <!-- <Link href='/contact.html' text='Contact Us' style='btn-outline' /> -->
-    <a href="/contact/" class="btn-primary desktop-link">Contact Us</a>
-    <a href="/donate/" class="btn-primary desktop-link">Donate To Us</a>
-    <a class="menu" id="menu">
-      <img src="/menu-icon.png" class="menu-icon" id="menu-icon" alt="" />
-    </a>
-  </div>
+  <a
+    href="/donate/"
+    class="navbar-donate"
+    aria-current={ariaCurrent("/donate/")}
+  >
+    Donate
+  </a>
 </header>
 
-<div class="mobile-nav" id="mobile-nav">
-  <div class="container">
-    <ul>
-      {
-        navbarData.map((item) => {
-          const isActive =
-            normalizedCurrentPath === normalizePath(item.path) ||
-            (normalizedCurrentPath === "/" && item.path === "/");
-          // (currentPath !== "/" && currentPath.startsWith(item.path));
-          return (
-            <a href={item.path} class={isActive ? "active" : ""}>
-              <li>{item.name}</li>
-            </a>
-          );
-        })
-      }
-    </ul>
-  </div>
-</div>
-
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    /* Mobile Nav */
-    const menu = document.getElementById("menu") as HTMLElement;
-    const menuIcon = document.getElementById("menu-icon") as HTMLImageElement;
-    const mobileNav = document.getElementById("mobile-nav");
+  const header = document.getElementById("navbar");
+  const toggle = document.getElementById("navbar-toggle");
 
-    menu.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.contains("nav-open");
+  if (header && toggle) {
+    const setOpen = (open: boolean) => {
+      header.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    const isOpen = () => header.classList.contains("is-open");
 
-      if (!isOpen) {
-        // Opening animation
-        mobileNav.classList.add("nav-open");
-        menuIcon.src = "/close-icon.png";
-        menuIcon.height = 36;
-        menuIcon.width = 36;
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
 
-        // Add staggered animation to menu items
-        const menuItems = mobileNav.querySelectorAll("a");
-        menuItems.forEach((item, index) => {
-          (item as HTMLElement).style.animationDelay = `${index * 0.1}s`;
-          item.classList.add("slide-in");
-        });
-      } else {
-        // Closing animation
-        mobileNav.classList.remove("nav-open");
-        menuIcon.src = "/menu-icon.png";
-        menuIcon.height = 42;
-        menuIcon.width = 42;
-
-        // Remove animation classes
-        const menuItems = mobileNav.querySelectorAll("a");
-        menuItems.forEach((item) => {
-          item.classList.remove("slide-in");
-        });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && isOpen()) {
+        setOpen(false);
+        toggle.focus();
       }
     });
-  });
+
+    document.addEventListener("click", (event) => {
+      if (!header.contains(event.target as Node)) setOpen(false);
+    });
+
+    // Rotating a tablet can switch to the desktop bar while the menu is open.
+    window
+      .matchMedia("(min-width: 901px)")
+      .addEventListener("change", () => setOpen(false));
+
+    // The browser can restore this page with the menu still open on "back".
+    window.addEventListener("pageshow", () => setOpen(false));
+  }
 </script>
 
 <style lang="scss" is:global>
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
   @import "../styles/styles.scss";
 
   .navbar-header {
     position: fixed;
-    top: var(--banner-height);
+    top: var(--banner-height, 0px);
     left: 0;
     width: 100%;
+    height: var(--navbar-height);
     z-index: 999;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 12px 5%;
-    box-sizing: border-box;
-    background: transparent;
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    padding: 0 5%;
+    background: #fff;
+    box-shadow: 0 1px 0 rgba($primary, 0.12);
+    font-family: "DM Sans", sans-serif;
 
-    @media (max-width: 1095px) {
-      background: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      padding: 10px 5%;
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 4px;
     }
   }
 
   .navbar-logo {
-    display: flex;
-    align-items: center;
     flex-shrink: 0;
-    text-decoration: none;
+    margin-right: auto;
 
     img {
-      height: 44px;
+      display: block;
+      height: 38px;
       width: auto;
-
-      @include mobile {
-        height: 36px;
-      }
     }
   }
 
-  .navbar-glass {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
+  .navbar-menu {
     display: flex;
     align-items: center;
-    gap: 4px;
-    background: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
-    border-radius: 9999px;
-    padding: 8px 20px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
-
-    @media (max-width: 1095px) {
-      display: none;
-    }
+    gap: clamp(1.25rem, 2.4vw, 2rem);
   }
 
-  .navbar-glass .nav-link {
-    padding: 6px 14px;
-    border-radius: 9999px;
-    color: #1a1a1a;
-    text-decoration: none;
-    font-size: 0.9rem;
+  .navbar-link,
+  .navbar-donate {
+    color: $primary;
+    font-size: 0.9375rem;
     font-weight: 500;
-    transition:
-      background 0.2s ease,
-      color 0.2s ease;
-    white-space: nowrap;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.4);
-      color: #000;
-    }
-
-    &.active {
-      background: rgba(255, 255, 255, 0.45);
-      color: #000;
-      font-weight: $font-weight-bold;
-    }
-  }
-
-  .navbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-  }
-
-  .btn-ghost {
-    padding: 8px 20px;
-    border-radius: 9999px;
-    background: transparent;
-    color: #1a1a1a;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
     text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border: 2px solid rgba(30, 30, 30, 0.55);
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
+    text-transform: uppercase;
     white-space: nowrap;
+  }
 
-    &:hover {
+  .navbar-link {
+    padding: 0.5rem 0;
+    text-decoration: underline transparent 1.5px;
+    text-underline-offset: 0.45em;
+    transition: text-decoration-color 0.2s ease;
+
+    &:hover,
+    &[aria-current] {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .navbar-donate {
+    padding: 0.4rem 1.25rem;
+    border: 1.5px solid $primary;
+    border-radius: 999px;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover,
+    &[aria-current] {
       background: $primary;
-      border-color: $primary;
       color: #fff;
     }
   }
 
-  .btn-cta {
-    padding: 8px 20px;
-    border-radius: 9999px;
-    background: $primary;
-    color: #fff;
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border: 2px solid $primary;
-    transition:
-      background 0.2s ease,
-      transform 0.15s ease,
-      box-shadow 0.2s ease;
-    white-space: nowrap;
-
-    &:hover {
-      background: darken(#891d1a, 5%);
-      border-color: darken(#891d1a, 5%);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    }
-  }
-
-  // Navbar-scoped override: keep btn-primary proportionate inside the navbar
-  .navbar-header .btn-primary {
-    padding: 8px 20px;
-    font-size: 0.9rem;
-    min-width: unset;
-    width: auto;
-    border-radius: 9999px;
-    display: inline-block;
-
-    @media (max-width: 900px) {
-      display: none;
-    }
-  }
-
-  .desktop-link {
-    @media (max-width: 900px) {
-      display: none;
-    }
-  }
-
-  .menu {
+  .navbar-toggle {
     display: none;
-    padding: 0 !important;
-    cursor: pointer;
+  }
 
-    @media (max-width: 900px) {
+  @media (max-width: 900px) {
+    .navbar-header {
+      gap: 0.75rem;
+    }
+
+    .navbar-logo img {
+      height: 34px;
+    }
+
+    .navbar-toggle {
+      order: 1; // Sits to the right of Donate
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      margin-right: -9px; // Lines the bars up with the page edge
+      border: 0;
+      background: none;
+      cursor: pointer;
 
-    img {
-      height: 28px;
-      width: 28px;
-      transition: transform 0.3s ease;
-    }
-
-    &:hover img {
-      transform: scale(1.1);
-    }
-  }
-
-  .mobile-nav {
-    width: 100vw;
-    position: fixed;
-    top: calc(var(--banner-height, 0px) + 56px);
-    left: 0;
-    background-color: #fff;
-    z-index: 9;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    padding-bottom: 0.5rem;
-    box-sizing: content-box;
-
-    // Initial state - hidden
-    transform: translateY(-100%);
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-
-    // Override container class constraints
-    .container {
-      width: 100%;
-      margin: 0;
-      padding-left: 10%;
-      padding-right: 10%;
-
-      @include mobile {
-        padding-left: 5%;
-        padding-right: 5%;
+      span {
+        width: 26px;
+        height: 2px;
+        background: $primary;
+        transition:
+          transform 0.25s ease,
+          opacity 0.15s ease;
       }
     }
 
-    // Open state
-    &.nav-open {
-      transform: translateY(0);
-      opacity: 1;
-      visibility: visible;
-    }
-
-    ul {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      padding: 0;
-      justify-content: center;
-
-      a {
-        display: block;
-        width: 100%;
-        color: #000;
-        text-decoration: none;
-        list-style: none;
-        padding: 1rem;
-        text-align: center;
-        font-weight: $font-weight-bold;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        transform: translateX(-20px);
-        opacity: 0;
-
-        &:focus {
-          border: 2px lightblue solid;
-        }
-
-        &.active {
-          color: $primary;
-          background-color: rgba($primary, 0.1);
-          border-left: 3px solid $primary;
-          font-weight: 700;
-        }
-
-        // Slide in animation
-        &.slide-in {
-          animation: slideInFromLeft 0.5s ease forwards;
-        }
-
-        // Hover effect
-        &:hover {
-          background-color: rgba($primary, 0.05);
-          transform: translateX(0) scale(1.02);
-        }
-      }
-
-      li {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 1095px) {
-      display: block;
-    }
-  }
-
-  // Keyframe animations
-  @keyframes slideInFromLeft {
-    0% {
-      transform: translateX(-20px);
+    .navbar-menu {
+      position: fixed;
+      top: calc(var(--banner-height, 0px) + var(--navbar-height));
+      right: 0;
+      left: 0;
+      // Scrolls inside itself on short screens, such as a phone on its side
+      max-height: calc(100dvh - var(--banner-height, 0px) - var(--navbar-height));
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0 5% 0.5rem;
+      overflow-y: auto;
+      background: #fff;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
       opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.2s ease,
+        visibility 0.2s;
     }
-    100% {
-      transform: translateX(0);
-      opacity: 1;
+
+    .navbar-link {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba($primary, 0.18);
+      font-size: 1rem;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .navbar-donate {
+      padding: 0.4rem 0.75rem;
+      border-radius: 3px;
+      background: $primary;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .navbar-header.is-open {
+      .navbar-menu {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .navbar-toggle span {
+        &:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        &:nth-child(2) {
+          opacity: 0;
+        }
+        &:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+      }
     }
   }
 
-  @keyframes fadeInUp {
-    0% {
-      transform: translateY(20px);
-      opacity: 0;
-    }
-    100% {
-      transform: translateY(0);
-      opacity: 1;
+  @media (prefers-reduced-motion: reduce) {
+    .navbar-header * {
+      transition: none !important;
     }
   }
 </style>

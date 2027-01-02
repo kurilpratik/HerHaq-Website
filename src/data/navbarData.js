@@ -19,20 +19,16 @@ const navbarData = [
     name: "Fieldwork",
     path: "/fieldwork/",
   },
-  {
-    name: "Contact Us",
-    path: "/contact/",
-  },
-  {
-    name: "Donate",
-    path: "/donate/",
-  },
 ];
 
 const footerData = [
   {
     name: "About Us",
     path: "/about/",
+  },
+  {
+    name: "Contact Us",
+    path: "/contact/",
   },
   {
     name: "Privacy Policy",

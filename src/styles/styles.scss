@@ -18,7 +18,12 @@ $accent: #fcb415;
 $mobile: 600px;
 
 :root {
-  --page-top-offset: var(--banner-height, 0px);
+  --navbar-height: 68px;
+  --page-top-offset: calc(var(--banner-height, 0px) + var(--navbar-height));
+
+  @media (max-width: 900px) {
+    --navbar-height: 56px;
+  }
 }
 
 // Import Poppins font from Google Fonts with multiple weights
@@ -69,7 +74,7 @@ body {
   height: 100vh !important;
   font-family: $font-family-base;
   font-weight: $font-weight-normal;
-  padding-top: var(--page-top-offset); // Account for fixed banner
+  padding-top: var(--page-top-offset); // Account for fixed banner and navbar
 
   @include mobile {
     padding-top: var(--page-top-offset); // Keep same offset on mobile

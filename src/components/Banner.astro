@@ -61,8 +61,9 @@ const { text, enabled = true, label = "DONATE" } = Astro.props as Props;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     box-sizing: border-box;
 
-    @include mobile {
-      padding: 6px 12px;
+    // Matches the width where the navbar switches to its mobile layout
+    @media (max-width: 900px) {
+      display: none;
     }
   }
 
@@ -78,11 +79,6 @@ const { text, enabled = true, label = "DONATE" } = Astro.props as Props;
     transition: opacity 0.2s ease;
     flex-wrap: wrap;
     text-align: center;
-
-    @include mobile {
-      font-size: 0.78rem;
-      gap: 6px;
-    }
   }
 
   // Banner Label Styles
@@ -99,27 +95,14 @@ const { text, enabled = true, label = "DONATE" } = Astro.props as Props;
     border-radius: 3px;
     flex-shrink: 0;
     text-decoration: none;
-
-    @include mobile {
-      font-size: 0.7rem;
-      padding: 3px 8px;
-    }
   }
 
   .banner-text {
     color: #333;
-
-    @include mobile {
-      line-height: 1.4;
-    }
   }
 
   .banner-arrow {
     color: #333;
     font-size: 1rem;
-
-    @include mobile {
-      display: none;
-    }
   }
 </style>
