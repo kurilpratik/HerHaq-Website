@@ -3,13 +3,17 @@ import { Image } from "astro:assets";
 import MainLayout from "../layouts/MainLayout.astro";
 import { howWeWorkSteps } from "../data/howWeWorkSteps.js";
 import teamData from "../data/teamData";
+import { responsiveImage } from "../lib/images.js";
 
 // Static content: build to HTML and serve from the CDN rather than
 // invoking the SSR function on every request.
 export const prerender = true;
 ---
 
-<MainLayout title="About" description="About Her Haq">
+<MainLayout
+  title="About Us: Youth-Led Women's Rights Nonprofit | Her Haq"
+  description="Meet Her Haq, the youth-powered nonprofit co-founded by Aanya Wig and Soumya Singhal. Learn how we work with women and girls, and who leads the team."
+>
   <!-- About Us Section -->
   <section class="about-section">
     <div class="container">
@@ -28,7 +32,7 @@ export const prerender = true;
         </div>
         <div class="about-image">
           <img
-            src="https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763670968/About_Us-min_b1o5q5.png"
+            {...responsiveImage("https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763670968/About_Us-min_b1o5q5.png", "(max-width: 600px) 90vw, 40vw")}
             alt="About Her Haq"
           />
         </div>
@@ -41,10 +45,10 @@ export const prerender = true;
     <div class="who-we-are-container">
       <div class="who-we-are-gallery" aria-label="Her Haq community work">
         <div class="who-we-are-gallery-top">
-          <img src="https://res.cloudinary.com/q9ivm4og/image/upload/v1793250679/1.jpg" alt="Her Haq team members sharing menstrual health information" loading="lazy" />
-          <img src="https://res.cloudinary.com/q9ivm4og/image/upload/v1793250691/2.jpg" alt="Her Haq community members taking part in a discussion" loading="lazy" />
+          <img {...responsiveImage("https://res.cloudinary.com/q9ivm4og/image/upload/v1793250679/1.jpg", "(max-width: 900px) 340px, 260px")} alt="Her Haq team members sharing menstrual health information" loading="lazy" />
+          <img {...responsiveImage("https://res.cloudinary.com/q9ivm4og/image/upload/v1793250691/2.jpg", "(max-width: 900px) 340px, 260px")} alt="Her Haq community members taking part in a discussion" loading="lazy" />
         </div>
-        <img class="who-we-are-gallery-wide" src="https://res.cloudinary.com/q9ivm4og/image/upload/v1793250751/3.jpg" alt="Participants gathered at a Her Haq Charcha event" loading="lazy" />
+        <img class="who-we-are-gallery-wide" {...responsiveImage("https://res.cloudinary.com/q9ivm4og/image/upload/v1793250751/3.jpg", "(max-width: 900px) 680px, 520px")} alt="Participants gathered at a Her Haq Charcha event" loading="lazy" />
       </div>
       <div class="who-we-are-text">
         <h2 class="who-we-are-title">WHO WE ARE</h2>
@@ -62,20 +66,20 @@ export const prerender = true;
     <div class="interventions-container">
       <h2 class="interventions-title">OUR INTERVENTIONS</h2>
       <div class="interventions-grid">
-        <a class="intervention-card" href="/fieldwork" aria-label="MHM Drives">
-          <img src="https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670966/MHM-min_zofq71.png" alt="Her Haq MHM drive" loading="lazy" />
+        <a class="intervention-card" href="/fieldwork/" aria-label="MHM Drives">
+          <img {...responsiveImage("https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670966/MHM-min_zofq71.png", "(max-width: 600px) 90vw, (max-width: 900px) 45vw, 280px")} alt="Her Haq MHM drive" loading="lazy" />
           <span>MENSTRUAL HYGIENE MANAGEMENT DRIVES</span>
         </a>
         <a class="intervention-card" href="https://www.instagram.com/herhaqofficial/" target="_blank" rel="noopener noreferrer" aria-label="Digital Advocacy">
-          <img src="https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670967/Digital_Advocacy-min_wvmvzg.png" alt="Her Haq digital advocacy discussion" loading="lazy" />
+          <img {...responsiveImage("https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670967/Digital_Advocacy-min_wvmvzg.png", "(max-width: 600px) 90vw, (max-width: 900px) 45vw, 280px")} alt="Her Haq digital advocacy discussion" loading="lazy" />
           <span>DIGITAL ADVOCACY</span>
         </a>
-        <a class="intervention-card" href="/research" aria-label="Research and Policy">
-          <img src="https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670966/Policy-min_skydff.png" alt="Her Haq research and policy materials" loading="lazy" />
+        <a class="intervention-card" href="/research/" aria-label="Research and Policy">
+          <img {...responsiveImage("https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670966/Policy-min_skydff.png", "(max-width: 600px) 90vw, (max-width: 900px) 45vw, 280px")} alt="Her Haq research and policy materials" loading="lazy" />
           <span>RESEARCH &amp; POLICY</span>
         </a>
-        <a class="intervention-card" href="/events" aria-label="Charcha">
-          <img src="https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670976/Charcha-min_r7faul.png" alt="Audience at a Her Haq Charcha event" loading="lazy" />
+        <a class="intervention-card" href="/events/" aria-label="Charcha">
+          <img {...responsiveImage("https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto:low/v1763670976/Charcha-min_r7faul.png", "(max-width: 600px) 90vw, (max-width: 900px) 45vw, 280px")} alt="Audience at a Her Haq Charcha event" loading="lazy" />
           <span>CHARCHA</span>
         </a>
       </div>
@@ -94,7 +98,7 @@ export const prerender = true;
               <div class="team-member">
                 <a class="team-member-image-wrapper team-member-image-link" href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${member.name}'s LinkedIn profile`}>
                   <img
-                    src={member.imageUrl}
+                    {...responsiveImage(member.imageUrl, "280px")}
                     alt={member.name}
                     class="team-member-image"
                     loading="lazy"
@@ -126,7 +130,7 @@ export const prerender = true;
               <div class="team-member">
                 <a class="team-member-image-wrapper team-member-image-link" href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${member.name}'s LinkedIn profile`}>
                   <img
-                    src={member.imageUrl}
+                    {...responsiveImage(member.imageUrl, "280px")}
                     alt={member.name}
                     class="team-member-image"
                     loading="lazy"
@@ -186,27 +190,27 @@ export const prerender = true;
   <section class="sdgs-section">
     <div class="container">
       <div class="sdgs-content">
-        <img src="/logos/SDGLogo.png" alt="SDG Logo" class="sdg-logo" />
+        <img {...responsiveImage("/logos/SDGLogo.png", "400px")} alt="SDG Logo" class="sdg-logo" loading="lazy" />
         <div class="sdgs-grid">
           <div class="sdg-item">
-            <img src="/sdgs/3.png" alt="SDG 3: Good Health and Well-being" />
+            <img {...responsiveImage("/sdgs/3.png", "200px")} alt="SDG 3: Good Health and Well-being" loading="lazy" />
             <!-- <h4>GOOD HEALTH AND WELL-BEING</h4> -->
           </div>
           <div class="sdg-item">
-            <img src="/sdgs/4.png" alt="SDG 4: Quality Education" />
+            <img {...responsiveImage("/sdgs/4.png", "200px")} alt="SDG 4: Quality Education" loading="lazy" />
             <!-- <h4>QUALITY EDUCATION</h4> -->
           </div>
           <div class="sdg-item">
-            <img src="/sdgs/5.png" alt="SDG 5: Gender Equality" />
+            <img {...responsiveImage("/sdgs/5.png", "200px")} alt="SDG 5: Gender Equality" loading="lazy" />
             <!-- <h4>GENDER EQUALITY</h4> -->
           </div>
           <div class="sdg-item">
-            <img src="/sdgs/10.webp" alt="SDG 10: Reduced Inequalities" />
+            <img {...responsiveImage("/sdgs/10.webp", "200px")} alt="SDG 10: Reduced Inequalities" loading="lazy" />
             <!-- <h4>REDUCED INEQUALITIES</h4> -->
           </div>
           <div class="sdg-item">
             <img
-              src="/sdgs/16.png"
+              {...responsiveImage("/sdgs/16.png", "200px")}
               alt="SDG 16: Peace, Justice and Strong Institutions"
             />
             <!-- <h4>PEACE, JUSTICE AND STRONG INSTITUTIONS</h4> -->

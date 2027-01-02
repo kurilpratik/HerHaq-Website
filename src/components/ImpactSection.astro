@@ -23,15 +23,15 @@ import IndiaMap from "./IndiaMap.astro";
       </figure>
       <div class="impact-stats">
         <article class="impact-stat">
-          <p class="impact-number" data-target="50000" data-suffix="+">0+</p>
+          <p class="impact-number" data-target="50000" data-suffix="+">50,000+</p>
           <p class="impact-label">Pads donated</p>
         </article>
         <article class="impact-stat">
-          <p class="impact-number" data-target="10000" data-suffix="+">0+</p>
+          <p class="impact-number" data-target="10000" data-suffix="+">10,000+</p>
           <p class="impact-label">Lives impacted</p>
         </article>
         <article class="impact-stat">
-          <p class="impact-number" data-target="100" data-suffix="+">0+</p>
+          <p class="impact-number" data-target="100" data-suffix="+">100+</p>
           <p class="impact-label">Workshops conducted</p>
         </article>
       </div>
@@ -234,7 +234,12 @@ import IndiaMap from "./IndiaMap.astro";
       },
     );
 
+    // The HTML holds the real totals for search engines and for visitors who
+    // prefer less motion. Everyone else sees them count up from zero.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     statNumbers.forEach((stat) => {
+      stat.textContent = "0" + (stat.getAttribute("data-suffix") || "");
       observer.observe(stat);
     });
   });

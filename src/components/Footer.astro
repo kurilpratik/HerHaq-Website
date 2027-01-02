@@ -1,5 +1,6 @@
 ---
 import { footerData } from "../data/navbarData";
+import { responsiveImage } from "../lib/images.js";
 const currentYear = new Date().getFullYear();
 ---
 
@@ -10,7 +11,13 @@ const currentYear = new Date().getFullYear();
       <div class="footer-column">
         <div class="footer-logo">
           <a href="/">
-            <img src="/logos/her-haq-logo-beige.png" alt="HerHaq Logo" />
+            <img
+              {...responsiveImage("/logos/her-haq-logo-beige.png", "80px")}
+              alt="Her Haq logo"
+              width="80"
+              height="80"
+              loading="lazy"
+            />
           </a>
         </div>
         <p class="footer-description">

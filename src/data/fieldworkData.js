@@ -4,6 +4,10 @@ export const fieldworkProjects = [
     id: 1,
     slug: "spot-the-stigma",
     title: "SPOT THE STIGMA",
+    name: "Spot the Stigma",
+    seoTitle: "Spot the Stigma: Menstrual Hygiene Workshops | Her Haq",
+    seoDescription:
+      "Her Haq runs menstrual hygiene workshops across India and has distributed 50,000+ sanitary pads over three years. See what the workshops cover.",
     category: "MENSTRUAL HEALTH & DIGNITY",
     subtitle:
       "Making menstrual health information and essential products accessible to girls and women.",
@@ -34,6 +38,10 @@ export const fieldworkProjects = [
     id: 2,
     slug: "project-raahat",
     title: "PROJECT RAAHAT",
+    name: "Project Raahat",
+    seoTitle: "Project Raahat: Hygiene Kits for Crisis Relief | Her Haq",
+    seoDescription:
+      "Project Raahat has distributed 10,000+ hygiene kits to people affected by floods, displacement and humanitarian crises in Assam, Gujarat and Delhi NCR.",
     category: "HUMANITARIAN RELIEF",
     subtitle:
       "Essential hygiene support for people navigating disasters and displacement.",
@@ -64,6 +72,10 @@ export const fieldworkProjects = [
     id: 3,
     slug: "sehat-ka-haq",
     title: "SEHAT KA HAQ",
+    name: "Sehat Ka Haq",
+    seoTitle: "Sehat Ka Haq: Community Health in Delhi | Her Haq",
+    seoDescription:
+      "Sehat Ka Haq is Her Haq's upcoming project to bring health check-ups and preventive care closer to underserved communities in Delhi.",
     category: "UPCOMING · COMMUNITY HEALTH",
     subtitle:
       "Bringing essential health check-ups and preventive care closer to underserved communities in Delhi.",

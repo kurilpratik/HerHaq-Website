@@ -1,4 +1,6 @@
 ---
+import { responsiveImage } from "../../lib/images.js";
+
 interface Project {
   slug: string;
   title: string;
@@ -20,13 +22,13 @@ const { project } = Astro.props as { project: Project };
     <!-- Reuse the exact project image shown on its fieldwork slider slide. -->
     <img
       class="campaign-hero-image"
-      src={project.image}
+      {...responsiveImage(project.image, "max(100vw, 91vh)")}
       alt={project.imageAlt}
       fetchpriority="high"
     />
     <div class="campaign-shade" aria-hidden="true"></div>
     <div class="campaign-hero-content">
-      <a class="breadcrumb" href="/fieldwork"
+      <a class="breadcrumb" href="/fieldwork/"
         >Fieldwork <span aria-hidden="true">/</span> {project.category}</a
       >
       <p class="eyebrow">{project.category}</p>
@@ -71,7 +73,7 @@ const { project } = Astro.props as { project: Project };
             {project.gallery.map((image, index) => (
               <figure class="gallery-item">
                 <img
-                  src={image}
+                  {...responsiveImage(image, "(max-width: 900px) 30vw, 360px")}
                   alt={`${project.title} gallery photo ${index + 1}`}
                   loading="lazy"
                 />
@@ -94,8 +96,8 @@ const { project } = Astro.props as { project: Project };
     </section>
 
     <div class="campaign-actions">
-      <a href="/fieldwork" class="back-link">← All fieldwork</a>
-      <a href="/donate" class="support-link">Support this work</a>
+      <a href="/fieldwork/" class="back-link">← All fieldwork</a>
+      <a href="/donate/" class="support-link">Support this work</a>
     </div>
   </div>
 </div>

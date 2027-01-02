@@ -13,6 +13,7 @@ npm run dev        # http://localhost:4321
 npm run build      # static pages to dist/, SSR function to .netlify/
 npm run reconcile  # check Paytm for payments we may have missed (dry run)
 npm run admins     # who can sign in to /admin
+npm run images     # resize large images in public/ (see scripts/optimize-images.js)
 ```
 
 The donations admin is at `/admin`. It needs `ADMIN_SESSION_SECRET` and a

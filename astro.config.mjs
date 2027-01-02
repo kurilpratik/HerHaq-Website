@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import netlify from "@astrojs/netlify";
+import sitemap from "@astrojs/sitemap";
 import dotenv from "dotenv";
 
 // Vite only exposes .env through import.meta.env, but the API routes and the
@@ -14,4 +15,19 @@ export default defineConfig({
   site: "https://herhaq.com",
   output: "server",
   adapter: netlify(),
+  redirects: {
+    "/work": { status: 301, destination: "/fieldwork/" },
+    "/team": { status: 301, destination: "/about/" },
+    // Temporary: a real blog is expected to live at this address later.
+    "/blog": { status: 302, destination: "/research/" },
+  },
+  integrations: [
+    sitemap({
+      // Private, per-donor and redirected addresses do not belong in search.
+      filter: (page) =>
+        !/^\/(admin|api|payment-status|404|work|team|blog)(\/|$)/.test(
+          new URL(page).pathname,
+        ),
+    }),
+  ],
 });

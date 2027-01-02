@@ -1,16 +1,24 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import { responsiveImage } from "../lib/images.js";
 
 // Static content: build to HTML and serve from the CDN rather than
 // invoking the SSR function on every request.
 export const prerender = true;
 ---
 
-<MainLayout title="Contact" description="Contact Her Haq">
+<MainLayout
+  title="Contact Us to Partner or Get Involved | Her Haq"
+  description="Contact Her Haq about partnerships, collaborations, events or opportunities. Email info@herhaq.com, call us or send a message online."
+>
   <section class="hero">
     <div class="hero-background">
       <img
-        src="https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763884419/Contact-Her-Haq_p1xpfe.png"
+        {...responsiveImage(
+          "https://res.cloudinary.com/dbjdfox1r/image/upload/f_auto,q_auto/v1763884419/Contact-Her-Haq_p1xpfe.png",
+          "max(100vw, 127vh)",
+        )}
+        fetchpriority="high"
         alt="Empowering Women"
         class="hero-image"
       />

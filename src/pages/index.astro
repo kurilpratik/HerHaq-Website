@@ -3,17 +3,25 @@ import MainLayout from "../layouts/MainLayout.astro";
 import InstagramPosts from "../components/InstagramPosts.astro";
 import NewsletterLightbox from "../components/NewsletterLightbox.astro";
 import ImpactSection from "../components/ImpactSection.astro";
+import { responsiveImage } from "../lib/images.js";
 
 // Static content: build to HTML and serve from the CDN rather than
 // invoking the SSR function on every request.
 export const prerender = true;
 ---
 
-<MainLayout title="Home" description="Home Page of the Her Haq Organization">
+<MainLayout
+  title="Her Haq | Women's Rights & Menstrual Health NGO in Delhi"
+  description="Her Haq is a Delhi-based, youth-led nonprofit working on menstrual health, women's safety and gender policy research. Donate, volunteer or partner with us."
+>
   <section class="hero">
     <div class="hero-background">
       <img
-        src="https://res.cloudinary.com/dbjdfox1r/image/upload/v1791721220/home-page_w4owhj.png"
+        {...responsiveImage(
+          "https://res.cloudinary.com/dbjdfox1r/image/upload/v1791721220/home-page_w4owhj.png",
+          "max(100vw, 134vh)",
+        )}
+        fetchpriority="high"
         alt="Empowering Women"
         class="hero-image"
       />

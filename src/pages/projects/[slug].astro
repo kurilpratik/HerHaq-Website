@@ -16,14 +16,21 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 ---
 
-<MainLayout title={`${project.title} | Her Haq`} description={project.subtitle}>
+<MainLayout
+  title={project.seoTitle}
+  description={project.seoDescription}
+  breadcrumbs={[
+    { name: "Fieldwork", path: "/fieldwork/" },
+    { name: project.name, path: `/projects/${project.slug}/` },
+  ]}
+>
   {
     project.slug === "sehat-ka-haq" ? (
       <main class="upcoming-page" aria-labelledby="upcoming-title">
         <div class="upcoming-content">
-          <p class="upcoming-project">SEHAT KA HAQ · COMMUNITY HEALTH</p>
-          <h1 id="upcoming-title">UPCOMING</h1>
-          <a class="upcoming-return" href="/fieldwork">← All fieldwork</a>
+          <h1 class="upcoming-project" id="upcoming-title">SEHAT KA HAQ · COMMUNITY HEALTH</h1>
+          <p class="upcoming-status">UPCOMING</p>
+          <a class="upcoming-return" href="/fieldwork/">← All fieldwork</a>
         </div>
       </main>
     ) : (
@@ -53,7 +60,7 @@ const { project } = Astro.props;
     letter-spacing: 0.17em;
   }
 
-  .upcoming-content h1 {
+  .upcoming-status {
     margin: 0;
     color: #8f1d22;
     font-family: "Poppins", sans-serif;

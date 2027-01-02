@@ -5,46 +5,46 @@ const navbarData = [
   },
   {
     name: "About",
-    path: "/about",
+    path: "/about/",
   },
   {
     name: "Research",
-    path: "/research",
+    path: "/research/",
   },
   {
     name: "Advocacy",
-    path: "/events",
+    path: "/events/",
   },
   {
     name: "Fieldwork",
-    path: "/fieldwork",
+    path: "/fieldwork/",
   },
   {
     name: "Contact Us",
-    path: "/contact",
+    path: "/contact/",
   },
   {
     name: "Donate",
-    path: "/donate",
+    path: "/donate/",
   },
 ];
 
 const footerData = [
   {
     name: "About Us",
-    path: "/about",
+    path: "/about/",
   },
   {
     name: "Privacy Policy",
-    path: "/others/privacy",
+    path: "/others/privacy/",
   },
   {
     name: "Refund Policy",
-    path: "/others/refund",
+    path: "/others/refund/",
   },
   {
     name: "Terms and Conditions",
-    path: "/others/terms",
+    path: "/others/terms/",
   },
 ];
 

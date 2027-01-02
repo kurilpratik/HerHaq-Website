@@ -6,17 +6,20 @@ const status = Astro.url.searchParams.get("status");
 export const prerender = false;
 ---
 
-<MainLayout title="Payment Status">
+<MainLayout title="Payment Status | Her Haq" noindex>
   <main class="other-content" aria-labelledby="payment-status-heading">
     <h4 id="payment-status-heading">Payment Status</h4>
-    <p>
-      {
-        status === "TXN_SUCCESS" ? (
-          <h1>Payment Successful 🎉</h1>
-        ) : (
-          <h1>Payment Failed ❌</h1>
-        )
-      }
-    </p>
+    {
+      !status ? (
+        <p>
+          There is no payment to show here. You can make a donation on the{" "}
+          <a href="/donate/">donate page</a>.
+        </p>
+      ) : status === "TXN_SUCCESS" ? (
+        <h1>Payment Successful 🎉</h1>
+      ) : (
+        <h1>Payment Failed ❌</h1>
+      )
+    }
   </main>
 </MainLayout>

@@ -1,4 +1,6 @@
 ---
+import { responsiveImage } from "../../lib/images.js";
+
 interface Project {
   id: number;
   slug: string;
@@ -30,7 +32,7 @@ const { project, index } = Astro.props;
       project.image ? (
         <img
           class="slide-image"
-          src={project.image}
+          {...responsiveImage(project.image, "max(100vw, 107vh)")}
           alt={project.imageAlt}
           fetchpriority={index === 0 ? "high" : "auto"}
         />
@@ -43,12 +45,12 @@ const { project, index } = Astro.props;
   <div class="slide-copy">
     <div class="slide-title-column">
       <p class="slide-category">{project.category}</p>
-      <h1 class="slide-title" id={`fieldwork-title-${project.id}`}>{project.title}</h1>
+      <h2 class="slide-title" id={`fieldwork-title-${project.id}`}>{project.title}</h2>
     </div>
 
     <div class="slide-summary">
       <p class="slide-subtitle">{project.subtitle}</p>
-      <a class="campaign-button" href={`/projects/${project.slug}`}>
+      <a class="campaign-button" href={`/projects/${project.slug}/`}>
         Open campaign <span aria-hidden="true">→</span>
       </a>
     </div>

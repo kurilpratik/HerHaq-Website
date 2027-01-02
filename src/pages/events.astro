@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import { eventsData, driveImage } from "../data/eventsData.js";
+import { responsiveImage } from "../lib/images.js";
 
 // Static content: build to HTML and serve from the CDN rather than
 // invoking the SSR function on every request.
@@ -8,8 +9,8 @@ export const prerender = true;
 ---
 
 <MainLayout
-  title="Advocacy"
-  description="Her Haq Charchas and summits bring together leading voices across law, policy, and business to spotlight women's rights."
+  title="HAQ Summit & Charcha: Women's Rights Events | Her Haq"
+  description="Explore Her Haq's annual HAQ Summit and Charcha discussions, where leaders in law, policy and business talk about women's rights, safety and work."
 >
   <!-- Header Section -->
   <section class="header-section">
@@ -45,7 +46,10 @@ export const prerender = true;
             >
               <div class="card-image">
                 <img
-                  src={driveImage(event.image, 1000)}
+                  {...responsiveImage(
+                    driveImage(event.image, 1000),
+                    "(max-width: 600px) 90vw, (max-width: 900px) 40vw, 27vw",
+                  )}
                   alt={event.title}
                   loading="lazy"
                   referrerpolicy="no-referrer"
