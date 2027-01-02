@@ -48,6 +48,25 @@ export const siteSchema = [
   },
 ];
 
+// The reports linked from /research, with the summaries from researchData.js.
+export function researchSchema(reports) {
+  return {
+    "@type": "ItemList",
+    name: "Her Haq research",
+    itemListElement: reports.map((report, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": report.category === "report" ? "Report" : "Article",
+        name: report.title,
+        description: report.description,
+        url: report.link,
+        image: SITE + report.img,
+      },
+    })),
+  };
+}
+
 export function breadcrumbSchema(items) {
   return {
     "@type": "BreadcrumbList",

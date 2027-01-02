@@ -11,8 +11,10 @@ interface Props {
   description?: string;
   noindex?: boolean;
   breadcrumbs?: { name: string; path: string }[];
+  schema?: object[];
 }
-const { title, description, noindex, breadcrumbs } = Astro.props as Props;
+const { title, description, noindex, breadcrumbs, schema } =
+  Astro.props as Props;
 ---
 
 <html lang="en">
@@ -21,6 +23,7 @@ const { title, description, noindex, breadcrumbs } = Astro.props as Props;
     description={description}
     noindex={noindex}
     breadcrumbs={breadcrumbs}
+    schema={schema}
   />
   <body>
     <Banner

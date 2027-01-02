@@ -6,9 +6,16 @@ interface Props {
   description?: string;
   noindex?: boolean;
   breadcrumbs?: { name: string; path: string }[];
+  schema?: object[];
 }
 
-const { title, description, noindex = false, breadcrumbs } = Astro.props as Props;
+const {
+  title,
+  description,
+  noindex = false,
+  breadcrumbs,
+  schema: pageSchema = [],
+} = Astro.props as Props;
 
 // Netlify serves pages with a trailing slash, so the canonical uses one too.
 const canonical = new URL(Astro.url.pathname.replace(/\/*$/, "/"), Astro.site).href;
@@ -19,6 +26,7 @@ const schema = {
   "@graph": [
     ...siteSchema,
     ...(breadcrumbs ? [breadcrumbSchema(breadcrumbs)] : []),
+    ...pageSchema,
   ],
 };
 // "<" is escaped so no value can close the script tag early.
