@@ -1,0 +1,331 @@
+---
+interface Project {
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  image: string;
+  imageAlt: string;
+  gallery?: string[];
+  facts: { label: string; value: string }[];
+  description: string;
+  impact: string;
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<div class="campaign-page">
+  <section class="campaign-hero" aria-labelledby="campaign-title">
+    <!-- Reuse the exact project image shown on its fieldwork slider slide. -->
+    <img
+      class="campaign-hero-image"
+      src={project.image}
+      alt={project.imageAlt}
+      fetchpriority="high"
+    />
+    <div class="campaign-shade" aria-hidden="true"></div>
+    <div class="campaign-hero-content">
+      <a class="breadcrumb" href="/fieldwork"
+        >Fieldwork <span aria-hidden="true">/</span> {project.category}</a
+      >
+      <p class="eyebrow">{project.category}</p>
+      <h1 id="campaign-title">{project.title}</h1>
+      <p class="campaign-subtitle">{project.subtitle}</p>
+    </div>
+  </section>
+
+  <div class="campaign-content">
+    <!-- Project figures are shown as cards here, rather than as a separate facts strip. -->
+    <section class="impact-section" aria-labelledby="impact-title">
+      <p class="section-kicker">PROJECT HIGHLIGHTS</p>
+      <h2 id="impact-title">Impact at a glance</h2>
+      <div class="focus-cards">
+        {
+          project.facts.map((fact) => (
+            <article class="focus-card">
+              <span>{fact.label}</span>
+              <p>{fact.value}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="about-campaign" aria-labelledby="about-title">
+      <div class="about-copy">
+        <p class="section-kicker">WHY THIS WORK MATTERS</p>
+        <h2 id="about-title">About this project</h2>
+        <p>{project.description}</p>
+        <h3>Project impact</h3>
+        <p>{project.impact}</p>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Gallery</h2>
+      <!-- Add this project's gallery paths to fieldworkData.js when photos are ready. -->
+      {
+        project.gallery?.length ? (
+          <div class="gallery-grid">
+            {project.gallery.map((image, index) => (
+              <figure class="gallery-item">
+                <img
+                  src={image}
+                  alt={`${project.title} gallery photo ${index + 1}`}
+                  loading="lazy"
+                />
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="gallery-grid">
+            {Array.from({ length: 4 }, (_, index) => (
+              <figure
+                class="gallery-placeholder"
+                aria-label={`Gallery image ${index + 1} placeholder`}
+              >
+                <span>IMAGE 0{index + 1}</span>
+              </figure>
+            ))}
+          </div>
+        )
+      }
+    </section>
+
+    <div class="campaign-actions">
+      <a href="/fieldwork" class="back-link">← All fieldwork</a>
+      <a href="/donate" class="support-link">Support this work</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+  /* Detail pages use DM Sans for body copy and the existing Poppins display face. */
+  .campaign-page {
+    color: #27211f;
+    background: #fffaf8;
+    font-family: "DM Sans", sans-serif;
+  }
+  .campaign-hero {
+    position: relative;
+    min-height: clamp(430px, 63vh, 720px);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: #302923;
+  }
+  .campaign-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .campaign-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(20, 16, 15, 0.74), rgba(20, 16, 15, 0.26)),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.58), transparent 60%);
+  }
+  .campaign-hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding: 4rem clamp(1.25rem, 5vw, 5rem);
+    color: white;
+  }
+  .breadcrumb {
+    display: inline-block;
+    margin-bottom: clamp(3rem, 9vh, 7rem);
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .breadcrumb span {
+    margin: 0 0.5rem;
+    color: #edc7c2;
+  }
+  .eyebrow,
+  .section-kicker {
+    margin: 0 0 0.8rem;
+    color: #a0221e;
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .campaign-hero .eyebrow {
+    color: #fff;
+  }
+  h1,
+  h2 {
+    font-family: "Poppins", sans-serif;
+  }
+  h1 {
+    max-width: 900px;
+    margin: 0;
+    font-size: clamp(2.7rem, 7vw, 6rem);
+    line-height: 1.04;
+  }
+  .campaign-subtitle {
+    max-width: 700px;
+    margin: 1.1rem 0 0;
+    font-size: clamp(1.1rem, 2.3vw, 1.65rem);
+    line-height: 1.5;
+  }
+  .campaign-content {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin: 0 auto;
+    padding: clamp(2rem, 2.5vw, 5rem) 0 clamp(3.5rem, 7vw, 6rem);
+  }
+  .impact-section {
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  h2 {
+    margin: 0 0 1.6rem;
+    color: #302321;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+  }
+  /* These cards are created from project data; global selectors keep their grid and box styles attached. */
+  :global(.campaign-page .focus-cards) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  :global(.campaign-page .focus-card) {
+    display: flex;
+    min-height: 155px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem;
+    border: 1px solid #e5c9c4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(88, 35, 27, 0.08);
+  }
+  :global(.campaign-page .focus-card span) {
+    color: #a0221e;
+    font-size: 0.8rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  :global(.campaign-page .focus-card p) {
+    margin: 0.8rem 0 0;
+    color: #302321;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  
+
+  .about-campaign {
+    display: block;
+    margin-top: clamp(3rem, 6vw, 7rem);
+  }
+  .about-copy > p:not(.section-kicker) {
+    color: #534946;
+    font-size: 1.02rem;
+    line-height: 1.85;
+  }
+  .about-copy h3 {
+    margin: 2rem 0 0.6rem;
+    color: #302321;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.2rem;
+  }
+  .gallery-section {
+    margin-top: clamp(2rem, 2.2vw, 4rem);
+  }
+  .gallery-section h2 {
+    margin-bottom: 1.4rem;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .gallery-item {
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #ead9d6;
+    border-radius: 14px;
+    background: #f4ecea;
+  }
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gallery-placeholder {
+    display: grid;
+    aspect-ratio: 1 / 1;
+    place-items: center;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #ead9d6;
+    border-radius: 14px;
+    color: #8e7772;
+    background: #f4ecea;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+  }
+  .campaign-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .back-link {
+    color: #a0221e;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .support-link {
+    display: inline-block;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    background: #a0221e;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .support-link:hover {
+    background: #791916;
+  }
+  .back-link:focus-visible,
+  .support-link:focus-visible {
+    outline: 3px solid #d9a426;
+    outline-offset: 4px;
+  }
+  @media (max-width: 720px) {
+    .campaign-hero {
+      min-height: 68svh;
+    }
+    .campaign-hero-content {
+      padding-bottom: 2.5rem;
+    }
+    .breadcrumb {
+      margin-bottom: 3rem;
+    }
+    :global(.campaign-page .focus-cards) { grid-template-columns: 1fr; }
+    :global(.campaign-page .focus-card) { min-height: 120px; }
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+  }
+  @media (min-width: 721px) and (max-width: 960px) {
+    :global(.campaign-page .focus-cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

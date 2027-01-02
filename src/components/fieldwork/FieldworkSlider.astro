@@ -1,0 +1,198 @@
+---
+import { fieldworkProjects } from "../../data/fieldworkData.js";
+import FieldworkSlide from "./FieldworkSlide.astro";
+---
+
+<section class="fieldwork-showcase" aria-label="Featured fieldwork projects">
+  <div class="slider" data-fieldwork-slider tabindex="0" aria-roledescription="carousel" aria-label="Fieldwork campaigns">
+    <div class="slides">
+      {fieldworkProjects.map((project, index) => (
+        <FieldworkSlide project={project} index={index} />
+      ))}
+    </div>
+
+    <!-- Keep previous and next controls small and over the banner image. -->
+    <button class="slide-arrow previous" type="button" data-direction="-1" aria-label="Previous campaign">
+      <span aria-hidden="true">←</span>
+    </button>
+    <button class="slide-arrow next" type="button" data-direction="1" aria-label="Next campaign">
+      <span aria-hidden="true">→</span>
+    </button>
+
+    <div class="slide-picker" role="group" aria-label="Choose a campaign">
+      {fieldworkProjects.map((project, index) => (
+        <button
+          class="slide-dot"
+          type="button"
+          data-dot={index}
+          aria-label={`Show ${project.title}`}
+          aria-current={index === 0 ? "true" : undefined}
+        ></button>
+      ))}
+    </div>
+    <p class="sr-only" data-slide-status aria-live="polite">Campaign 1 of {fieldworkProjects.length}</p>
+  </div>
+</section>
+
+<script>
+  // Bind controls within each slider instance so the component can be reused safely.
+  document.querySelectorAll<HTMLElement>("[data-fieldwork-slider]").forEach((slider) => {
+    const slides = Array.from(slider.querySelectorAll<HTMLElement>("[data-slide]"));
+    const dots = Array.from(slider.querySelectorAll<HTMLButtonElement>("[data-dot]"));
+    const status = slider.querySelector<HTMLElement>("[data-slide-status]");
+    let current = 0;
+    let transitionToken = 0;
+
+    function showSlide(requestedIndex: number, requestedDirection?: number) {
+      if (!slides.length) return;
+      const nextIndex = (requestedIndex + slides.length) % slides.length;
+      if (nextIndex === current) return;
+
+      const forwardSteps = (nextIndex - current + slides.length) % slides.length;
+      const direction = requestedDirection ?? (forwardSteps <= slides.length / 2 ? 1 : -1);
+      const previousIndex = current;
+      current = nextIndex;
+      transitionToken += 1;
+      const token = transitionToken;
+
+      slides.forEach((slide, index) => {
+        if (index === current) {
+          // Start the incoming slide offscreen, then activate it on the next frame.
+          slide.dataset.state = direction > 0 ? "waiting-before" : "waiting-after";
+          slide.inert = true;
+          slide.setAttribute("aria-hidden", "true");
+        } else if (index === previousIndex) {
+          slide.dataset.state = direction > 0 ? "exiting-after" : "exiting-before";
+          slide.inert = true;
+          slide.setAttribute("aria-hidden", "true");
+          const settle = (event: TransitionEvent) => {
+            if (event.propertyName !== "transform") return;
+            slide.removeEventListener("transitionend", settle);
+            if (token !== transitionToken || index === current) return;
+            slide.dataset.state = direction > 0 ? "waiting-after" : "waiting-before";
+          };
+          slide.addEventListener("transitionend", settle);
+        } else {
+          slide.dataset.state = direction > 0 ? "waiting-before" : "waiting-after";
+          slide.inert = true;
+          slide.setAttribute("aria-hidden", "true");
+        }
+      });
+
+      const incoming = slides[current];
+      void incoming.offsetWidth;
+      requestAnimationFrame(() => {
+        if (token !== transitionToken) return;
+        incoming.dataset.state = "active";
+        incoming.inert = false;
+        incoming.setAttribute("aria-hidden", "false");
+      });
+
+      dots.forEach((dot, index) => {
+        if (index === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+
+      if (status) status.textContent = `Campaign ${current + 1} of ${slides.length}`;
+    }
+
+    slider.querySelectorAll<HTMLButtonElement>("[data-direction]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = Number(button.dataset.direction);
+        showSlide(current + direction, direction);
+      });
+    });
+
+    dots.forEach((dot, index) => dot.addEventListener("click", () => showSlide(index)));
+
+    // Arrow keys work when focus is anywhere on the carousel controls or slide.
+    slider.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showSlide(current - 1);
+      if (event.key === "ArrowRight") showSlide(current + 1);
+    });
+  });
+</script>
+
+<style>
+  .fieldwork-showcase { width: 100%; }
+  .slider { position: relative; outline: none; }
+  .slider:focus-visible { outline: 3px solid #d9a426; outline-offset: -3px; }
+  /* Grid stacking keeps the outgoing and incoming slides overlapped while they animate. */
+  .slides { position: relative; display: grid; overflow: hidden; }
+
+  /* Circular, compact arrows stay legible over bright or dark photography. */
+  .slide-arrow {
+    position: absolute;
+    z-index: 3;
+    top: clamp(250px, 47.5vh, 400px);
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.88);
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(53, 22, 25, .54);
+    font: 500 1.35rem/1 "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .slide-arrow:hover { background: #7d111c; transform: scale(1.05); }
+  .slide-arrow:focus-visible, .slide-dot:focus-visible {
+    outline: 3px solid #d9a426;
+    outline-offset: 3px;
+  }
+  .slide-arrow.previous { left: clamp(.75rem, 2vw, 1.5rem); }
+  .slide-arrow.next { right: clamp(.75rem, 2vw, 1.5rem); }
+
+  .slide-picker {
+    position: absolute;
+    z-index: 3;
+    top: calc(clamp(380px, 80vh, 800px) - 28px);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .45rem .6rem;
+    border-radius: 999px;
+    background: rgba(35, 20, 20, .48);
+    backdrop-filter: blur(5px);
+    transform: translateX(-50%);
+  }
+  .slide-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    cursor: pointer;
+  }
+  .slide-dot[aria-current="true"] { background: #fff; transform: scale(1.2); }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 720px) {
+    .slide-arrow { top: clamp(165px, 27.5svh, 300px); width: 38px; height: 38px; }
+    .slide-picker { top: calc(clamp(330px, 60svh, 560px) - 28px); }
+  }
+
+  @media (min-width: 721px) and (max-height: 850px) {
+    .slide-arrow { top: 34vh; }
+    .slide-picker { top: calc(68vh - 28px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide-arrow, .slide-dot { transition: none; }
+  }
+</style>
