@@ -9,10 +9,12 @@
     "preview": "astro preview",
     "astro": "astro",
     "reconcile": "node scripts/reconcile-donations.js",
-    "admins": "node scripts/manage-admins.js"
+    "admins": "node scripts/manage-admins.js",
+    "images": "node scripts/optimize-images.js"
   },
   "dependencies": {
     "@astrojs/netlify": "^6.5.3",
+    "@astrojs/sitemap": "^3.7.8",
     "@neondatabase/serverless": "^1.2.1",
     "astro": "^5.12.6",
     "dotenv": "^16.6.1",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "prettier": "3.6.2",
-    "prettier-plugin-astro": "0.14.1"
+    "prettier-plugin-astro": "0.14.1",
+    "sharp": "^0.33.5"
   }
 }

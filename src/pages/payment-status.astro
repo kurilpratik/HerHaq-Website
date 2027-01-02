@@ -6,17 +6,31 @@ const status = Astro.url.searchParams.get("status");
 export const prerender = false;
 ---
 
-<MainLayout title="Payment Status">
-  <main class="other-content" aria-labelledby="payment-status-heading">
-    <h4 id="payment-status-heading">Payment Status</h4>
-    <p>
-      {
-        status === "TXN_SUCCESS" ? (
-          <h1>Payment Successful 🎉</h1>
-        ) : (
-          <h1>Payment Failed ❌</h1>
-        )
-      }
-    </p>
+<MainLayout title="Payment Status | Her Haq" noindex>
+  <main class="other-content">
+    {
+      status === "TXN_SUCCESS" ? (
+        <h1>Payment Successful 🎉</h1>
+      ) : status === "PENDING" || status === "UNKNOWN" ? (
+        <>
+          <h1>Payment Not Confirmed Yet</h1>
+          <p>
+            Please don't pay again yet. Email{" "}
+            <a href="mailto:info@herhaq.com">info@herhaq.com</a> if you need help
+            with this donation.
+          </p>
+        </>
+      ) : status ? (
+        <h1>Payment Failed ❌</h1>
+      ) : (
+        <>
+          <h1>Payment Status</h1>
+          <p>
+            There is no payment to show here. You can make a donation on the{" "}
+            <a href="/donate/">donate page</a>.
+          </p>
+        </>
+      )
+    }
   </main>
 </MainLayout>

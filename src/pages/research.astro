@@ -1,14 +1,15 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import { researchData } from "../data/researchData.js";
+import { responsiveImage } from "../lib/images.js";
 
 // Static content: build to HTML and serve from the CDN rather than
 // invoking the SSR function on every request.
 export const prerender = true;
 ---
 <MainLayout
-  title="Research"
-  description="Research to inform laws, platforms, and governance that better serve women and marginalised communities."
+  title="Research on Women's Safety & Gender Budgets | Her Haq"
+  description="Read Her Haq's reports on women's safety in the Delhi Metro, digital safety in India and Mission Shakti spending, with a summary of each."
 >
   <!-- Research Header Section -->
   <section class="header-section">
@@ -34,7 +35,7 @@ export const prerender = true;
       <!-- Research Grid -->
       <div class="research-grid">
         {
-          researchData.map((research) => (
+          researchData.map((research, i) => (
             <a
               class="research-card"
               href={research.link}
@@ -42,13 +43,18 @@ export const prerender = true;
               rel="noopener noreferrer"
             >
               <div class="card-image">
-                <img src={research.img} alt={research.title} />
+                <img
+                  {...responsiveImage(research.img, "(max-width: 600px) 90vw, (max-width: 900px) 40vw, 27vw")}
+                  alt={research.title}
+                  loading={i < 3 ? "eager" : "lazy"}
+                />
               </div>
               <div class="card-body">
                 <span class="card-badge">
                   {research.category === "report" ? "Report" : "Policy Brief"}
                 </span>
-                <h4 class="card-title">{research.title}</h4>
+                <h2 class="card-title">{research.title}</h2>
+                <p class="card-description">{research.description}</p>
               </div>
             </a>
           ))
@@ -133,7 +139,8 @@ export const prerender = true;
       transform: translateY(-4px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 
-      .card-title {
+      .card-title,
+      .card-description {
         color: #fff;
       }
 
@@ -181,6 +188,14 @@ export const prerender = true;
     color: #222;
     margin: 0;
     line-height: 1.4;
+    transition: color 0.25s ease;
+  }
+
+  .card-description {
+    margin: 0.6rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #444;
     transition: color 0.25s ease;
   }
 </style>

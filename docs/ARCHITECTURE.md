@@ -33,7 +33,7 @@ path and only invokes the function otherwise. So:
 
 | Path | Served by |
 | --- | --- |
-| `/`, `/about`, `/donate`, `/team`, `/others/*`, ... | Static HTML on the CDN |
+| `/`, `/about`, `/donate`, `/others/*`, ... | Static HTML on the CDN |
 | `/api/*` | SSR function |
 | `/payment-status` | SSR function (reads `?status=`) |
 

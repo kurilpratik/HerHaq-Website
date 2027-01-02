@@ -1,4 +1,6 @@
 ---
+import { responsiveImage } from "../lib/images.js";
+
 // InstagramPosts.astro component
 // Simplified version with placeholder content
 
@@ -74,7 +76,11 @@ const instagramPosts: InstagramPost[] = [
               )}*/}
 
               <a class="post-body" href={post.permalink} target="_blank">
-                <img src={post.media_url} alt={post.caption} />
+                <img
+                  {...responsiveImage(post.media_url, "(max-width: 600px) 90vw, 360px")}
+                  alt={post.caption}
+                  loading="lazy"
+                />
               </a>
             </div>
 

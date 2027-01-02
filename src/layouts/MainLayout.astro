@@ -9,12 +9,19 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
+  breadcrumbs?: { name: string; path: string }[];
 }
-const { title, description } = Astro.props as Props; //Destructured
+const { title, description, noindex, breadcrumbs } = Astro.props as Props;
 ---
 
 <html lang="en">
-  <MainHead title={title} description={description} />
+  <MainHead
+    title={title}
+    description={description}
+    noindex={noindex}
+    breadcrumbs={breadcrumbs}
+  />
   <body>
     <Banner
       text="Help us in creating a safer, healthier and equal world for women."
